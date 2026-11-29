@@ -256,10 +256,14 @@ body.guiding #fab{bottom:calc(var(--gbH,110px) + 18px + var(--safeB))}
   #fab{bottom:20px}
 }
 .chip.bad{background:#fde2e4;color:#b3123a;border-color:#f5b5bd}
+#osmCredit{position:fixed;z-index:4;left:6px;bottom:calc(var(--sheetH,200px) + 4px);font-size:10px;line-height:1.4;color:#333;background:rgba(255,255,255,.78);padding:1px 5px;border-radius:4px;text-decoration:none;white-space:nowrap}
+body.guiding #osmCredit{bottom:calc(var(--gbH,110px) + 4px + var(--safeB))}
+@media (min-width:900px){ #osmCredit, body.guiding #osmCredit{left:420px;bottom:4px} body.guiding #osmCredit{left:6px} }
 </style>
 </head>
 <body class="kid">
 <div id="map"></div>
+<a id="osmCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
 
 <div id="top">
   <button id="menuBtn" aria-label="메뉴 열기">☰</button>
@@ -375,6 +379,7 @@ body.guiding #fab{bottom:calc(var(--gbH,110px) + 18px + var(--safeB))}
           <li>건물 높이 7동: <a href="https://www.data.go.kr/data/15134735/openapi.do" target="_blank" rel="noopener">국토교통부_건축HUB_건축물대장정보 서비스</a> (15134735) 표제부 조회, 2026-11-18 조회. 건물 모양과 위치는 수치지도, 높이는 대장을 짝지어 합쳤습니다.</li>
           <li>장소 36곳과 화장실 보완 2곳: <a href="https://www.data.go.kr/data/15089799/fileData.do" target="_blank" rel="noopener">서울올림픽기념국민체육진흥공단_올림픽공원 편의시설 정보</a> (15089799). 이 가운데 한성백제박물관 위치는 수치지도 박물관 건물로, 만남의광장 제일제면소 화장실 위치는 카카오맵 화면을 보고(대략 위치) 2026-11-26에 바로잡았습니다.</li>
           <li>로드뷰로 확인해 이은 구간 2곳(소마미술관 약 8m, 송파구여성축구장 약 197m)은 추정 구간으로 표시합니다.</li>
+          <li>일부 보행로(만남의 광장·한얼광장~88마당 일대 등, 수치지도에 길이 없는 부분): <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL). 이 길의 폭·단차·경사는 확인하지 않았습니다.</li>
           <li>출입문 10곳·주차장 12곳 이름과 위치, 무지개다리: 올림픽공원 종합안내도(참고자료 PDF)를 보고 지도에 옮긴 <b>대략 위치</b>입니다(수십 m 오차 가능). 남2문·남4문 쪽 주차장은 수치지도 위치입니다.</li>
           <li>대중교통 출구 안내와 주차매표소 위치: 한국체육산업개발 <a href="https://www.data.go.kr/data/15089962/fileData.do" target="_blank" rel="noopener">자주 묻는 질문정보</a> (15089962, 2024-07-09)</li>
           <li>경사 설명 기준: 장애인·노인·임산부 등의 편의증진 보장에 관한 법률 시행규칙 별표 1 (접근로 1/18, 곤란 시 1/12). 걸음 시간 범위: 경찰청 교통약자 보행신호 기준 0.7m/s와 일반 횡단보도 1.0m/s(공원 걸음·휠체어 전용 공식 속도는 아님).</li>
