@@ -595,7 +595,6 @@ const RVC = {block:{col:0xb3123a,name:'로드뷰 확인: 휠체어 진입 어려
   const ADV_POLY = [[991.7,1333.7],[1000.0,1333.3],[1010.3,1337.0],[1025.3,1346.0],[1040.8,1353.7],[1054.2,1360.0],[1068.3,1366.3],[1081.3,1374.7],[1092.0,1384.0],[1098.0,1387.3],[1110.3,1390.0],[1124.7,1396.7],[1135.0,1405.0],[1144.3,1412.3],[1138.0,1420.3],[1125.0,1412.0],[1115.0,1406.3],[1104.7,1402.0],[1096.3,1398.0],[1092.0,1402.7],[1089.7,1404.7],[1096.0,1408.3],[1107.5,1418.0],[1121.7,1428.7],[1117.0,1434.2],[1111.3,1430.7],[1100.0,1421.3],[1088.7,1411.0],[1075.3,1407.0],[1059.2,1401.3],[1042.5,1395.3],[1028.3,1389.7],[1015.3,1384.7],[1003.3,1380.0],[991.7,1373.7],[980.0,1366.7],[973.0,1357.0],[972.7,1347.7],[978.0,1340.7],[985.3,1335.0]];
   const ADV_TAG = [1030,1368];
   const ADV_TAP = '공원 안내상 휠체어·유모차에\n추천하지 않는 구역이에요.\n빗금 밖의 길을 골라주세요.\n안내센터 (02) 2180-3564~6';
-  const ADV_INFO = '공원 안내상 추천하지 않는 구역\n공원서비스팀 답변(2026-11-25)의\n휠체어 기준 진입 제한\n(들꽃마루 언덕·정상부)과\n로드뷰 확인을 바탕으로 한\n추정 범위예요.\n안내센터 (02) 2180-3564~6';
   const NOGO_INFO = '휠체어 통행 불가 구역\n공원서비스팀 답변(2026-11-25)과\n사용자 판단을 바탕으로 한\n추정 범위예요.\n안내센터 (02) 2180-3564~6';
 
   // 사용자 확인(2026-11-19): 백호다리~장미광장 일자 직선로. 수치지도에 없어 바닥 그림에도 없으므로 다른 길과 같은 색(연한 노랑 + 갈색 테두리)으로 얇게 덧그린다.
@@ -748,7 +747,7 @@ const RVC = {block:{col:0xb3123a,name:'로드뷰 확인: 휠체어 진입 어려
   const rtag = [0,1].map(k => { const d=document.createElement('div'); d.className='rtag'; d.style.display='none'; d.onclick=()=>{ const i=+d.dataset.i; if (!isNaN(i) && state.cands[i]){ state.selIdx=i; state.result=state.cands[i]; render(); drawRoute(); updPins(); foldIfResult(); } }; document.body.appendChild(d); return d; });
   const pinD = document.createElement('div'); pinD.className='pin d'; pinD.textContent='도착'; pinD.style.display='none'; document.body.appendChild(pinD);
   const nogoTag = document.createElement('div'); nogoTag.className='nogoTag'; nogoTag.textContent='⛔ 휠체어 통행 불가'; nogoTag.style.display='none'; nogoTag.onclick = ev => { ev.stopPropagation(); toast(NOGO_INFO, 6000); }; document.body.appendChild(nogoTag);
-  const advTag = document.createElement('div'); advTag.className='nogoTag adv'; advTag.textContent='⚠ 공원 안내상 추천하지 않는 구역'; advTag.style.display='none'; advTag.onclick = ev => { ev.stopPropagation(); toast(ADV_INFO, 7000); }; document.body.appendChild(advTag);
+  const advTag = document.createElement('div'); advTag.className='nogoTag adv'; advTag.textContent='⚠ 공원 안내상 추천하지 않는 구역'; advTag.style.display='none'; advTag.onclick = ev => { ev.stopPropagation(); toast(ADV_TAP, 5000); }; document.body.appendChild(advTag);
 
   function placeAll(){
     setTerrainY();
